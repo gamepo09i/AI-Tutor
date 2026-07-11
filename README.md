@@ -50,3 +50,14 @@ git push
 ```
 
 People can then download or pull the newest version from GitHub.
+
+## Star Squadron game
+
+Run the included Galaga-style shooter with:
+
+```bash
+python3 -m pip install -r requirements-game.txt
+python3 galaga.py
+```
+
+Move with A/D or the arrow keys, fire with Space, pause with P, and quit with Escape.
