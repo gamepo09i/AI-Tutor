@@ -239,12 +239,24 @@ class Game:
         living = [enemy for enemy in self.enemies if enemy.alive and not enemy.diving]
         if not living:
             return
-        left = min(enemy.pos.x for enemy in living)
-        right = max(enemy.pos.x for enemy in living)
-        self.formation_x += self.formation_speed * self.formation_direction * dt
-        if left <= 44 or right >= WIDTH - 44:
-            self.formation_direction *= -1
+        left_column = min(enemy.col for enemy in living)
+        right_column = max(enemy.col for enemy in living)
+        left = self.formation_x + left_column * 80
+        right = self.formation_x + right_column * 80
+        step = self.formation_speed * self.formation_direction * dt
+        next_left = left + step
+        next_right = right + step
+
+        if next_left <= 44:
+            self.formation_x += 44 - left
+            self.formation_direction = 1
             self.formation_y += 18
+        elif next_right >= WIDTH - 44:
+            self.formation_x += WIDTH - 44 - right
+            self.formation_direction = -1
+            self.formation_y += 18
+        else:
+            self.formation_x += step
         pulse = math.sin(pygame.time.get_ticks() / 280) * 3
         for enemy in living:
             enemy.home = pygame.Vector2(self.formation_x + enemy.col * 80, self.formation_y + enemy.row * 55)
